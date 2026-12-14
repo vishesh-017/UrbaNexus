@@ -161,12 +161,12 @@ export default function AdminDashboardPage() {
             <h1 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
               {deskScope?.type === "ward"
                 ? `${deskScope.wards[0]} operations`
-                : "AMC operations dashboard"}
+                : "BMC operations dashboard"}
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
               {deskScope?.type === "ward"
                 ? `Only tickets filed for ${deskScope.wards.join(", ")} appear here — citizens from any home ward can still report into your desk.`
-                : "Live intake across Ahmedabad wards — triage critical underpass flooding, SG Highway pavement failures, and ward health scores in one control room."}
+                : "Live intake across Mumbai wards — triage critical underpass flooding, Linking Road pavement failures, and ward health scores in one control room."}
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <Link href="/admin/priority">
@@ -221,7 +221,7 @@ export default function AdminDashboardPage() {
           label="Open"
           value={stats.openReports}
           icon={TriangleAlert}
-          hint="In AMC workflow"
+          hint="In BMC workflow"
           delay={0.1}
         />
         <KpiCard

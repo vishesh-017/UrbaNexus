@@ -137,7 +137,7 @@ export default function CitizenNotificationsPage() {
       <PageHeader
         eyebrow="Civic inbox"
         title="Notification center"
-        description="Status updates, badge unlocks, and AMC acknowledgements for your Ahmedabad infrastructure tickets."
+        description="Status updates, badge unlocks, and BMC acknowledgements for your Mumbai infrastructure tickets."
         actions={
           unreadCount > 0 ? (
             <Button variant="outline" onClick={() => void markAllRead()}>
@@ -185,7 +185,7 @@ export default function CitizenNotificationsPage() {
       {visible.length === 0 ? (
         <EmptyState
           title={filter === "unread" ? "No unread alerts" : "Inbox is clear"}
-          description="When AMC acknowledges or updates your tickets, alerts will appear here."
+          description="When BMC acknowledges or updates your tickets, alerts will appear here."
         />
       ) : (
         <div className="space-y-3">

@@ -147,8 +147,8 @@ export async function dbModerateUser(input: {
             : "Account removed",
     body:
       input.action === "reinstate"
-        ? "Your Urbanexus citizen account has been reinstated by AMC."
-        : `AMC moderation (${input.action}): ${reason}`,
+        ? "Your Urbanexus citizen account has been reinstated by BMC."
+        : `BMC moderation (${input.action}): ${reason}`,
     created_at: now,
     read: false,
     href: "/citizen/profile",
@@ -290,7 +290,7 @@ export async function dbCreateReport(
     id: `n-${Date.now()}`,
     user_id: input.citizenId,
     title: "Report submitted",
-    body: `Your report "${report.title}" is in the AMC queue · +${breakdown.total} civic points.`,
+    body: `Your report "${report.title}" is in the BMC queue · +${breakdown.total} civic points.`,
     created_at: now,
     read: false,
     href: `/citizen/reports/${report.id}`,
@@ -357,7 +357,7 @@ export async function dbUpdateReport(
         description:
           (patch.timelineNote ?? `Report moved to ${patch.status}.`) +
           pointsNote,
-        actor: patch.actor ?? "AMC Ops",
+        actor: patch.actor ?? "BMC Ops",
         status: patch.status,
       },
     ];

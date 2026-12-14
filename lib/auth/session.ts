@@ -93,7 +93,7 @@ export async function authenticate(
   if (accountStatus === "suspended" || accountStatus === "removed") {
     throw new Error(
       accountStatus === "removed"
-        ? "This account was removed by AMC for fake or abusive reports."
+        ? "This account was removed by BMC for fake or abusive reports."
         : "This account is suspended. Contact your ward desk to appeal."
     );
   }

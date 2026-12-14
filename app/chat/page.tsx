@@ -3,7 +3,7 @@ import { ChatPanel } from "@/components/chat/chat-panel";
 
 export const metadata: Metadata = {
   title: "Nexus Chat",
-  description: "Ask Nexus — Urbanexus civic AI assistant for Ahmedabad.",
+  description: "Ask Nexus — Urbanexus civic AI assistant for Mumbai.",
 };
 
 export default function ChatPage() {
@@ -18,7 +18,7 @@ export default function ChatPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
           Get help filing reports, understanding ticket status, navigating wards,
-          or asking Ahmedabad infrastructure questions powered by Exa.
+          or asking Mumbai infrastructure questions powered by Exa.
         </p>
       </div>
       <ChatPanel className="min-h-[70vh]" />

@@ -108,7 +108,7 @@ export default function AdminDepartmentsPage() {
           Departments
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">
-          AMC departmental desks — Roads & Buildings, Water Supply, Drainage,
+          BMC departmental desks — Roads & Buildings, Water Supply, Drainage,
           Electrical, Sanitation, and Town Planning.
         </p>
       </div>

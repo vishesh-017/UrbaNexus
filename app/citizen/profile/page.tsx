@@ -177,7 +177,7 @@ export default function CitizenProfilePage() {
       </section>
 
       <PageHeader
-        eyebrow="Ahmedabad standing"
+        eyebrow="Mumbai standing"
         title="Your civic footprint"
         description={`Session ${user.name} · home ward ${user.ward} · ID ${user.id}`}
       />
@@ -209,7 +209,7 @@ export default function CitizenProfilePage() {
         <div className="glass-card p-5 sm:p-6">
           <h2 className="font-display text-xl font-semibold">Monthly civic activity</h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            Report & resolution cadence for your Ahmedabad account
+            Report & resolution cadence for your Mumbai account
           </p>
           <div className="mt-5 h-64">
             <ResponsiveContainer width="100%" height="100%">

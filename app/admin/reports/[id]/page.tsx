@@ -221,7 +221,7 @@ export default function AdminReportDetailPage() {
         throw new Error(json.message || "AI triage failed");
       }
       const analysis = json.data.analysis;
-      // Persist AI prediction only — keep actual AMC priority/department for comparison.
+      // Persist AI prediction only — keep actual BMC priority/department for comparison.
       const patchRes = await fetch(`/api/reports/${params.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -331,7 +331,7 @@ export default function AdminReportDetailPage() {
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-sm text-[var(--muted)]">
-            Move this ticket through the AMC workflow. Citizens see these updates on
+            Move this ticket through the BMC workflow. Citizens see these updates on
             their report page.
           </p>
           <div className="flex flex-wrap gap-2">
@@ -475,7 +475,7 @@ export default function AdminReportDetailPage() {
 
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-semibold">AMC AI actions</h2>
+              <h2 className="font-display text-lg font-semibold">BMC AI actions</h2>
               <div className="flex flex-wrap gap-2">
                 <Button
                   type="button"
@@ -502,7 +502,7 @@ export default function AdminReportDetailPage() {
 
         <Card className="glass-card h-fit">
           <CardHeader>
-            <CardTitle>AMC assign & update</CardTitle>
+            <CardTitle>BMC assign & update</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">

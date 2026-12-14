@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     if (parsed.data.includeStandards !== false && !analysis.standardsNote) {
       try {
         const result = await research({
-          topic: `${analysis.damageClass} municipal repair standards India Ahmedabad`,
+          topic: `${analysis.damageClass} municipal repair standards India Mumbai`,
           numResults: 4,
         });
         standards = {

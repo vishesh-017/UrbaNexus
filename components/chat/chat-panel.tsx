@@ -21,7 +21,7 @@ const SUGGESTIONS = [
   "What's my report status?",
   "How many open tickets?",
   "Show critical tickets",
-  "Open in Maninagar",
+  "Open in Kurla",
   "Drainage issues",
   "Which ward has the worst roads?",
   "How do I report a pothole?",
@@ -89,7 +89,7 @@ export function ChatPanel({
               {
                 id: "welcome",
                 role: "assistant",
-                content: `Hi ${first} — I'm Nexus. Ask about your tickets, critical queue, any ward (e.g. Maninagar), categories (roads, drainage, water), ticket ids like rpt-1002, points, or how to file a report.`,
+                content: `Hi ${first} — I'm Nexus. Ask about your tickets, critical queue, any ward (e.g. Kurla), categories (roads, drainage, water), ticket ids like rpt-1002, points, or how to file a report.`,
               },
             ]);
           }

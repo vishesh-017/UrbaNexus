@@ -16,7 +16,7 @@ export function PointsCriteriaCard({
   return (
     <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface-solid)] p-5 shadow-sm">
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 place-items-center rounded-2xl bg-teal-500/10 text-teal-800 dark:text-teal-200">
+        <span className="grid h-10 w-10 place-items-center rounded-2xl bg-teal-500/10 text-teal-800">
           <Award className="h-5 w-5" />
         </span>
         <div>
@@ -28,7 +28,7 @@ export function PointsCriteriaCard({
           </h3>
           {!compact ? (
             <p className="mt-1 text-sm text-[var(--muted)]">
-              Points credit to your balance when a report enters the AMC queue,
+              Points credit to your balance when a report enters the BMC queue,
               with bonuses for real site photos and resolved tickets. Fake or
               rejected reports do not keep points.
             </p>
@@ -55,7 +55,7 @@ export function PointsCriteriaCard({
                   {row.event}
                 </td>
                 <td className="py-2.5 pr-3 text-[var(--muted)]">{row.criteria}</td>
-                <td className="py-2.5 font-semibold tabular-nums text-teal-800 dark:text-teal-200">
+                <td className="py-2.5 font-semibold tabular-nums text-teal-800">
                   {row.points}
                 </td>
               </tr>

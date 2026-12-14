@@ -50,6 +50,10 @@ export function computeFraudScore(ai: AiAnalysis): number {
     score = Math.round(Math.max(4, (1 - ai.authenticityScore) * 40));
   }
 
+  if (ai.liveCapture) {
+    return Math.min(score, 8);
+  }
+
   if (ai.imageOrigin === "possibly_ai_generated") {
     score = Math.max(score, 72);
     score = Math.min(98, score + 12);
@@ -85,6 +89,11 @@ function fraudReasons(report: InfrastructureReport, score: number): string[] {
     reasons.push("Photo not relevant to civic infrastructure");
   } else if (ai.imageRelevant === "uncertain") {
     reasons.push("Photo relevance unclear");
+  }
+  if (ai.liveCapture) {
+    reasons.push(
+      "Live camera photo at the reported GPS — high confidence the image is genuine"
+    );
   }
   if (ai.imageOrigin === "possibly_ai_generated") {
     reasons.push("Photo flagged as possibly AI-generated / synthetic");

@@ -45,7 +45,7 @@ export async function GET(request: Request) {
     const response = await fetch(url.toString(), {
       headers: {
         Accept: "application/json",
-        "User-Agent": "Urbanexus-AMC/1.0 (hackathon; contact@urbanexus.local)",
+        "User-Agent": "Urbanexus-BMC/1.0 (hackathon; contact@urbanexus.local)",
       },
       cache: "no-store",
     });

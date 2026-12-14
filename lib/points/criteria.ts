@@ -16,7 +16,7 @@ export const POINTS_POLICY = {
   } as Record<Priority, number>,
   /** Extra when photo is civic-relevant (not selfie / blank). */
   photoRelevantBonus: 10,
-  /** Extra when AMC marks the ticket resolved (genuine reports). */
+  /** Extra when BMC marks the ticket resolved (genuine reports). */
   resolveBonus: 25,
   /** No resolve bonus / claw back submit award when rejected as fake. */
   rejectClawback: true,
@@ -115,7 +115,7 @@ export function getPointsCriteriaRows(): Array<{
       points: `+${POINTS_POLICY.photoRelevantBonus}`,
     },
     {
-      event: "Resolved by AMC",
+      event: "Resolved by BMC",
       criteria: "Ticket closed as genuine / fixed",
       points: `+${POINTS_POLICY.resolveBonus}`,
     },
@@ -167,7 +167,7 @@ export function pointsPolicyBlurb(): string {
   return [
     "Civic points: Critical +120, High +80, Medium +50, Low +25 on submit.",
     `Clear site photo +${POINTS_POLICY.photoRelevantBonus}.`,
-    `AMC resolve +${POINTS_POLICY.resolveBonus}.`,
+    `BMC resolve +${POINTS_POLICY.resolveBonus}.`,
     "Rejected / fake reports earn 0 (submit points removed).",
   ].join(" ");
 }

@@ -24,6 +24,11 @@ export type VisualSignals = {
   saturationMean?: number;
   paletteEntropy?: number;
   fileName?: string;
+  /** Shot from the device camera with a GPS fix at the same moment. */
+  liveCapture?: boolean;
+  captureLat?: number;
+  captureLng?: number;
+  captureAccuracy?: number;
 };
 
 export type ImageScanResult = {
@@ -113,9 +118,11 @@ export function heuristicImageScan(
   let issue = "Possible infrastructure defect";
 
   const blank = variance < 0.012 && edgeEnergy < 0.08;
+  const portrait = signals.height > signals.width * 1.05;
   const selfieLike =
-    (skinScore > 0.18 && asphaltScore < 0.16) ||
-    (skinScore > 0.24 && asphaltScore < 0.22 && edgeEnergy < 0.22);
+    skinScore > 0.1 ||
+    (portrait && skinScore > 0.06) ||
+    (skinScore > 0.07 && asphaltScore < 0.45);
   const parkOnly =
     vegetationScore > 0.42 && asphaltScore < 0.1 && waterScore < 0.12;
   const darkUseless = brightness < 0.12 && edgeEnergy < 0.1;
@@ -289,16 +296,46 @@ export function heuristicImageScan(
     score = Math.min(score, 0.2);
   }
 
+  return applyLiveCaptureTrust(
+    {
+      imageRelevant: relevance,
+      imageRelevanceScore: Number(clamp01(score).toFixed(2)),
+      imageOrigin: origin,
+      imageOriginScore: Number(clamp01(originScore).toFixed(2)),
+      imageScene: scene,
+      imageDepartmentHint: department,
+      imageIssueHint: issue,
+      imageNotes: `Visual · asphalt ${Math.round(asphaltScore * 100)}% · skin ${Math.round(skinScore * 100)}% · noise ${Math.round(noiseScore * 100)}% · smooth ${Math.round(smoothScore * 100)}% · AI-risk ${Math.round(aiRisk * 100)}%`,
+      imageWarnings: warnings,
+    },
+    signals
+  );
+}
+
+/** Camera + GPS captures are treated as real on-site photos. */
+export function applyLiveCaptureTrust(
+  scan: ImageScanResult,
+  signals?: VisualSignals
+): ImageScanResult {
+  if (!signals?.liveCapture) return scan;
+  const lat = signals.captureLat;
+  const lng = signals.captureLng;
+  const where =
+    typeof lat === "number" && typeof lng === "number"
+      ? ` at ${lat.toFixed(5)}, ${lng.toFixed(5)}`
+      : "";
+  const accuracy =
+    typeof signals.captureAccuracy === "number"
+      ? ` (±${Math.round(signals.captureAccuracy)} m)`
+      : "";
   return {
-    imageRelevant: relevance,
-    imageRelevanceScore: Number(clamp01(score).toFixed(2)),
-    imageOrigin: origin,
-    imageOriginScore: Number(clamp01(originScore).toFixed(2)),
-    imageScene: scene,
-    imageDepartmentHint: department,
-    imageIssueHint: issue,
-    imageNotes: `Visual · asphalt ${Math.round(asphaltScore * 100)}% · skin ${Math.round(skinScore * 100)}% · noise ${Math.round(noiseScore * 100)}% · smooth ${Math.round(smoothScore * 100)}% · AI-risk ${Math.round(aiRisk * 100)}%`,
-    imageWarnings: warnings,
+    ...scan,
+    imageOrigin: "likely_photo",
+    imageOriginScore: 0.97,
+    imageNotes: `Live GPS camera photo${where}${accuracy}. High confidence this image is a real on-site capture.`,
+    imageWarnings: scan.imageWarnings.filter(
+      (warning) => !/ai-generated|ai-edited|synthetic|stock|filtered/i.test(warning)
+    ),
   };
 }
 
@@ -363,7 +400,7 @@ export async function scanReportImage(input: {
   try {
     const result = await answer({
       query: [
-        "You assess photo evidence for Ahmedabad Municipal Corporation (Urbanexus) civic infrastructure reports.",
+        "You assess photo evidence for Brihanmumbai Municipal Corporation (Urbanexus) civic infrastructure reports.",
         "Decide if the photo is relevant to municipal infrastructure (roads, water, drainage, lighting, waste, footpath).",
         "Also judge if the image looks AI-generated / synthetic / stock CGI vs a real phone camera photo.",
         "Mark not_relevant for selfies, memes, documents, indoor unrelated photos, blank images, or stock art.",
@@ -382,7 +419,7 @@ export async function scanReportImage(input: {
         "",
         `Title: ${input.title}`,
         `Category: ${input.category}`,
-        `Ward: ${input.ward ?? "Ahmedabad"}`,
+        `Ward: ${input.ward ?? "Mumbai"}`,
         `Description: ${input.description}`,
         `Photo attached: ${input.imageUrl ? "yes" : "no"}`,
         input.visualSignals
@@ -428,7 +465,7 @@ export async function scanReportImage(input: {
       new Set([...local.imageWarnings, ...exaWarnings])
     ).slice(0, 6);
 
-    return {
+    return applyLiveCaptureTrust({
       imageRelevant,
       imageRelevanceScore: Number(
         clamp01(
@@ -454,9 +491,9 @@ export async function scanReportImage(input: {
         text.match(/imagenotes[:\-\s]+(.+)/i)?.[1]?.split("\n")[0]?.trim() ||
         local.imageNotes,
       imageWarnings: mergedWarnings,
-    };
+    }, input.visualSignals);
   } catch {
-    return local;
+    return applyLiveCaptureTrust(local, input.visualSignals);
   }
 }
 

@@ -14,14 +14,14 @@ export type ChatMessage = {
 };
 
 const WARD_NAMES = [
-  "Thaltej",
-  "Vastrapur",
-  "Ellisbridge",
-  "Maninagar",
-  "Bopal",
-  "Naroda",
-  "Satellite",
-  "Ghodasar",
+  "Bandra West",
+  "Andheri West",
+  "Dadar",
+  "Kurla",
+  "Borivali",
+  "Mulund",
+  "Juhu",
+  "Chembur",
 ] as const;
 
 const CATEGORY_PATTERNS: Array<{
@@ -61,13 +61,13 @@ const APP_FAQ: Array<{ match: RegExp; answer: string }> = [
   {
     match: /^(hi|hello|hey|namaste|good (morning|afternoon|evening))\b/i,
     answer:
-      "Hi — I'm Nexus, Urbanexus civic assistant for Ahmedabad. Ask me about your tickets, open issues by ward/category, the priority queue, points, map, or how to file a report.",
+      "Hi — I'm Nexus, Urbanexus civic assistant for Mumbai. Ask me about your tickets, open issues by ward/category, the priority queue, points, map, or how to file a report.",
   },
   {
     match:
       /what can you (do|help)|help me|how (can|do) (you|i) use (you|nexus)|capabilities/i,
     answer:
-      "I can answer from live Urbanexus data:\n• Your ticket status\n• Open / critical / unassigned queues\n• Issues by ward (e.g. Maninagar) or category (roads, water, drainage…)\n• Lookup by ticket id (rpt-…)\n• Points, AI Lab, map, demo logins\nTry: “critical tickets”, “open in Thaltej”, “my report status”.",
+      "I can answer from live Urbanexus data:\n• Your ticket status\n• Open / critical / unassigned queues\n• Issues by ward (e.g. Kurla) or category (roads, water, drainage…)\n• Lookup by ticket id (rpt-…)\n• Points, AI Lab, map, demo logins\nTry: “critical tickets”, “open in Bandra West”, “my report status”.",
   },
   {
     match: /how (do i|to) (file|submit|report)|report (an )?issue|new report|pothole/i,
@@ -77,7 +77,7 @@ const APP_FAQ: Array<{ match: RegExp; answer: string }> = [
   {
     match: /demo (login|account|password)|sign in|credentials|test user/i,
     answer:
-      "Demo logins:\n• Citizen: aarav.sharma@gmail.com / demo1234\n• City HQ: admin@amc.gov.in / admin1234\n• Ward desk: thaltej.admin@amc.gov.in / ward1234",
+      "Demo logins:\n• Citizen: aarav.sharma@gmail.com / demo1234\n• City HQ: admin@mcgm.gov.in / admin1234\n• Ward desk: bandrawest.admin@mcgm.gov.in / ward1234",
   },
   {
     match:
@@ -285,7 +285,7 @@ export async function tryLiveDataAnswer(input: {
         ? `• Your ward (${input.session.ward}): ${byWard.get(input.session.ward) ?? 0} open`
         : "",
       "",
-      "Dig deeper: “critical tickets”, “open in Maninagar”, “drainage issues”.",
+      "Dig deeper: “critical tickets”, “open in Kurla”, “drainage issues”.",
     ]
       .filter(Boolean)
       .join("\n");
@@ -493,7 +493,7 @@ export async function tryLiveDataAnswer(input: {
             "this",
             "have",
             "ward",
-            "ahmedabad",
+            "mumbai",
             "urbanexus",
           ].includes(t)
       );
@@ -540,20 +540,20 @@ export function buildChatQuery(input: {
 
   const persona =
     input.role === "admin" || input.role === "officer"
-      ? "You are assisting an AMC ward / city operations officer inside Urbanexus."
-      : "You are assisting an Ahmedabad citizen using Urbanexus.";
+      ? "You are assisting an BMC ward / city operations officer inside Urbanexus."
+      : "You are assisting an Mumbai citizen using Urbanexus.";
 
   return [
-    "You are Nexus, the Urbanexus civic AI assistant for Ahmedabad Municipal Corporation (AMC).",
+    "You are Nexus, the Urbanexus civic AI assistant for Brihanmumbai Municipal Corporation (BMC).",
     persona,
     input.name ? `Address the user as ${input.name} when natural.` : "",
     "Answer clearly in plain English (short paragraphs or bullets).",
-    "Topics: civic infrastructure, filing reports, wards, departments, monsoon, Urbanexus app features, AMC ops.",
+    "Topics: civic infrastructure, filing reports, wards, departments, monsoon, Urbanexus app features, BMC ops.",
     "Prefer Urbanexus live ticket facts from the context below over generic web news. Never invent ticket IDs or citizen names.",
-    "If the question is about this app's live data and context is insufficient, say what to ask next (e.g. my report status, open in Maninagar).",
+    "If the question is about this app's live data and context is insufficient, say what to ask next (e.g. my report status, open in Kurla).",
     input.ward
       ? `User ward context: ${input.ward}.`
-      : "User ward context: citywide Ahmedabad.",
+      : "User ward context: citywide Mumbai.",
     input.liveContext ? `Live Urbanexus data:\n${input.liveContext}` : "",
     historyBlock ? `Recent conversation:\n${historyBlock}` : "",
     `Current question: ${input.message}`,
@@ -649,7 +649,7 @@ export async function buildOfflineHelperAnswer(input: {
     "Try asking:",
     '• "my report status"',
     '• "critical tickets"',
-    '• "open in Maninagar"',
+    '• "open in Kurla"',
     '• "drainage issues"',
     '• "how many open tickets"',
     '• "ticket rpt-1002"',

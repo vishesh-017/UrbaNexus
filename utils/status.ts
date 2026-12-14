@@ -21,7 +21,7 @@ export const ADMIN_STATUS_ACTIONS: Array<{
   {
     status: "acknowledged",
     label: "Acknowledge",
-    note: "AMC desk acknowledged the citizen report.",
+    note: "BMC desk acknowledged the citizen report.",
   },
   {
     status: "assigned",
@@ -36,7 +36,7 @@ export const ADMIN_STATUS_ACTIONS: Array<{
   {
     status: "resolved",
     label: "Completed",
-    note: "Issue marked completed by AMC.",
+    note: "Issue marked completed by BMC.",
   },
   {
     status: "rejected",

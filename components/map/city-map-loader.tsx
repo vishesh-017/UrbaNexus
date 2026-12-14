@@ -7,7 +7,7 @@ const CityMap = dynamic(() => import("@/components/map/city-map"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full min-h-[420px] items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-sm text-slate-600">
-      Loading Ahmedabad map…
+      Loading Mumbai map…
     </div>
   ),
 });

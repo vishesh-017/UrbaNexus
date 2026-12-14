@@ -76,7 +76,7 @@ export function UrbanexusLogo({
               inverted ? "text-teal-100/80" : "text-[var(--muted)]"
             )}
           >
-            AMC Smart City
+            BMC Smart City
           </span>
         </span>
       ) : (

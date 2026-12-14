@@ -17,9 +17,9 @@ export function haversineMeters(
   return 2 * EARTH_RADIUS_M * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
-/** Rough Ahmedabad metro bounds for soft validation. */
-export function isNearAhmedabad(lat: number, lng: number): boolean {
-  return lat >= 22.85 && lat <= 23.25 && lng >= 72.35 && lng <= 72.8;
+/** Rough Mumbai metro bounds for soft validation. */
+export function isNearMumbai(lat: number, lng: number): boolean {
+  return lat >= 18.89 && lat <= 19.3 && lng >= 72.75 && lng <= 73.02;
 }
 
 export function nearestWard(

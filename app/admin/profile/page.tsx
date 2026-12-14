@@ -116,7 +116,7 @@ export default function AdminProfilePage() {
     return (
       <EmptyState
         title="Profile unavailable"
-        description={error ?? "Sign in again to view your AMC desk profile."}
+        description={error ?? "Sign in again to view your BMC desk profile."}
       />
     );
   }
@@ -200,7 +200,7 @@ export default function AdminProfilePage() {
             label="Managed wards"
             value={
               user.adminScope === "city"
-                ? "All Ahmedabad"
+                ? "All Mumbai"
                 : managedWards.join(", ") || "—"
             }
           />

@@ -130,7 +130,7 @@ export default function AdminInfrastructureHealthPage() {
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">
           Asset-condition view for roads, drainage, lighting, and water networks
-          across Ahmedabad wards.
+          across Mumbai wards.
         </p>
       </div>
 

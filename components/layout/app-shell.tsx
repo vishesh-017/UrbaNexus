@@ -308,7 +308,7 @@ export function AppShell({
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search reports, wards, SG Highway, Maninagar…"
+                placeholder="Search reports, wards, Linking Road, Kurla…"
                 className="h-11 w-full rounded-2xl border border-[var(--border)] bg-white/80 pl-10 pr-3 text-sm outline-none ring-[var(--ring)] placeholder:text-[var(--muted)] focus:ring-2 dark:bg-white/5"
                 aria-label="Global search"
               />
@@ -321,7 +321,7 @@ export function AppShell({
               </div>
               <div className="hidden items-center gap-2 rounded-2xl border border-[var(--border)] bg-white/70 px-3 py-2 text-xs font-medium sm:flex dark:bg-white/5">
                 <MapPinned className="h-3.5 w-3.5 text-[var(--brand)]" />
-                {user?.ward ?? "Ahmedabad"}
+                {user?.ward ?? "Mumbai"}
               </div>
               <button
                 type="button"

@@ -68,7 +68,7 @@ export interface UserProfile {
   accountStatus?: AccountStatus;
   /** Times officers flagged this account for fake / spam reports. */
   flagCount?: number;
-  /** Latest moderation note from AMC desk. */
+  /** Latest moderation note from BMC desk. */
   moderationNote?: string;
   moderatedAt?: string;
   moderatedBy?: string;
@@ -127,7 +127,7 @@ export interface AiAnalysis {
   authenticity: AuthenticityVerdict;
   /** Confidence that authenticity verdict is correct (0–1). */
   authenticityScore: number;
-  /** Numeric priority score for AMC queue sorting (0–100). */
+  /** Numeric priority score for BMC queue sorting (0–100). */
   priorityScore: number;
   /** Short plain-language issue detected. */
   issueDetected: string;
@@ -150,6 +150,8 @@ export interface AiAnalysis {
   imageNotes?: string;
   /** Citizen/officer warnings (unrelated, AI-gen, mismatch). */
   imageWarnings?: string[];
+  /** Captured from the device camera with a GPS fix. */
+  liveCapture?: boolean;
 }
 
 export interface InfrastructureReport {

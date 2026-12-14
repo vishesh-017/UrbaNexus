@@ -9,7 +9,7 @@ export default function HomePage() {
       <div className="absolute inset-0">
         <Image
           src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=2000&q=80"
-          alt="Ahmedabad city skyline and urban infrastructure"
+          alt="Mumbai city skyline and urban infrastructure"
           fill
           priority
           className="object-cover"
@@ -30,8 +30,8 @@ export default function HomePage() {
           Urbanexus
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-          AI-powered urban infrastructure intelligence for Ahmedabad — Exa AI
-          triage, enterprise GIS, and AMC operations in one premium civic platform.
+          AI-powered urban infrastructure intelligence for Mumbai — Exa AI
+          triage, enterprise GIS, and BMC operations in one premium civic platform.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link

@@ -115,7 +115,7 @@ export default function AdminAnalyticsPage() {
       <PageHeader
         eyebrow="Executive intelligence"
         title="Analytics"
-        description="Intake trends, ward hotspots, and department throughput for Ahmedabad Municipal Corporation operations."
+        description="Intake trends, ward hotspots, and department throughput for Brihanmumbai Municipal Corporation operations."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -152,7 +152,7 @@ export default function AdminAnalyticsPage() {
             Weekly report intake
           </h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            Day-wise civic tickets entering AMC desks
+            Day-wise civic tickets entering BMC desks
           </p>
           <div className="mt-4 h-72 sm:h-80">
             <ResponsiveContainer width="100%" height="100%">
@@ -239,7 +239,7 @@ export default function AdminAnalyticsPage() {
             Ward volume
           </h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            Hotspot intensity across Ahmedabad wards
+            Hotspot intensity across Mumbai wards
           </p>
           <div className="mt-4 h-72 sm:h-80">
             <ResponsiveContainer width="100%" height="100%">

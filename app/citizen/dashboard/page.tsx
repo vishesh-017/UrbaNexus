@@ -154,8 +154,8 @@ export default function CitizenDashboardPage() {
               Namaste, {profile?.name.split(" ")[0] ?? "Citizen"}
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
-              Your civic pulse for {user?.ward ?? "Ahmedabad"} — track monsoon
-              drainage, streetlight outages, and reward progress with Ahmedabad
+              Your civic pulse for {user?.ward ?? "Mumbai"} — track monsoon
+              drainage, streetlight outages, and reward progress with Mumbai
               Municipal Corporation.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -208,7 +208,7 @@ export default function CitizenDashboardPage() {
           label="Reports resolved"
           value={resolved}
           icon={CheckCircle2}
-          hint="Verified by AMC crews"
+          hint="Verified by BMC crews"
           delay={0.1}
         />
         <KpiCard
@@ -232,7 +232,7 @@ export default function CitizenDashboardPage() {
           <PageHeader
             eyebrow="Infrastructure health"
             title={`${pulse?.infrastructureHealth ?? 76} / 100`}
-            description="Composite readiness across roads, water, drainage, and lighting for Ahmedabad."
+            description="Composite readiness across roads, water, drainage, and lighting for Mumbai."
           />
           <div className="mt-5 h-56">
             <ResponsiveContainer width="100%" height="100%">

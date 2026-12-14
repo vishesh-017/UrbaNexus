@@ -87,8 +87,19 @@ function sampleVisualSignals(
     if (g > r * 1.1 && g > b * 1.05 && g > 0.2) vegetation += 1;
     // Water / wet dark blue-green
     if (b > r && b >= g * 0.95 && bright < 0.55) water += 1;
-    // Skin-ish tones
-    if (r > 0.35 && g > 0.2 && b > 0.12 && r > g && g > b && sat < 0.45) skin += 1;
+    // Skin-ish tones, including darker complexions and indoor light
+    if (
+      r > 0.16 &&
+      bright > 0.1 &&
+      bright < 0.92 &&
+      r > b * 1.12 &&
+      r > g * 0.9 &&
+      g > b * 0.75 &&
+      sat > 0.06 &&
+      sat < 0.68
+    ) {
+      skin += 1;
+    }
     // Sky
     if (b > r && b > g && bright > 0.45 && sat > 0.12) sky += 1;
   }

@@ -11,7 +11,7 @@ export default function IntelPage() {
             Exa infrastructure intel
           </h1>
           <p className="mt-2 max-w-2xl text-slate-600">
-            Ask Exa for Ahmedabad-focused research briefs with citations — drainage,
+            Ask Exa for Mumbai-focused research briefs with citations — drainage,
             mobility, utilities, and ward-level readiness.
           </p>
         </div>

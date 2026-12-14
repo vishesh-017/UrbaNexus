@@ -42,7 +42,7 @@ export default function AdminSettingsPage() {
   }, []);
 
   function save() {
-    toast.success("AMC desk preferences saved for this session");
+    toast.success("BMC desk preferences saved for this session");
   }
 
   if (loading) {
@@ -59,7 +59,7 @@ export default function AdminSettingsPage() {
       <PageHeader
         eyebrow="Desk controls"
         title="Settings"
-        description="Contact details and alert preferences for your AMC operations desk."
+        description="Contact details and alert preferences for your BMC operations desk."
       />
 
       <div className="grid gap-4 xl:grid-cols-2">
@@ -186,7 +186,7 @@ export default function AdminSettingsPage() {
             </h2>
           </div>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Demo desk login is cookie-based. Production AMC SSO would replace this.
+            Demo desk login is cookie-based. Production BMC SSO would replace this.
           </p>
           <p className="mt-3 text-xs text-[var(--muted)]">
             Officer ID: {user?.id ?? "—"}

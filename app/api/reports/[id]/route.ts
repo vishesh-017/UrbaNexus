@@ -46,6 +46,7 @@ const aiSchema = z.object({
   imageIssueHint: z.string().optional(),
   imageNotes: z.string().optional(),
   imageWarnings: z.array(z.string()).optional(),
+  liveCapture: z.boolean().optional(),
 });
 
 const patchSchema = z.object({

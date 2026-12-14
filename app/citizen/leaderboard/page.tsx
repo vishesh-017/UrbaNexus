@@ -141,8 +141,8 @@ export default function CitizenLeaderboardPage() {
     <div className="space-y-6">
       <PageHeader
         eyebrow="Civic rankings"
-        title="Ahmedabad civic leaderboard"
-        description="Compare citizen contributors, ward performance, and AMC department response rankings across the city."
+        title="Mumbai civic leaderboard"
+        description="Compare citizen contributors, ward performance, and BMC department response rankings across the city."
       />
 
       <div className="flex flex-wrap gap-2">
@@ -342,7 +342,7 @@ export default function CitizenLeaderboardPage() {
               <div className="relative flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--brand)]">
-                    Leading AMC department
+                    Leading BMC department
                   </p>
                   <h2 className="mt-2 font-display text-2xl font-semibold">
                     {deptTop.name}

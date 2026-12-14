@@ -177,7 +177,7 @@ export async function research(
   params: ResearchParams,
   options?: ExaRequestOptions
 ): Promise<ResearchResult> {
-  const query = `Ahmedabad Municipal Corporation urban infrastructure: ${params.topic}`;
+  const query = `Brihanmumbai Municipal Corporation urban infrastructure: ${params.topic}`;
 
   const [sources, answerResult] = await Promise.all([
     search(
@@ -185,8 +185,8 @@ export async function research(
         query,
         numResults: params.numResults ?? 6,
         includeDomains: [
-          "ahmedabadcity.gov.in",
-          "gujarat.gov.in",
+          "portal.mcgm.gov.in",
+          "maharashtra.gov.in",
           "timesofindia.indiatimes.com",
           "indianexpress.com",
         ],
@@ -197,7 +197,7 @@ export async function research(
     ),
     answer(
       {
-        query: `Provide a concise infrastructure intelligence brief for AMC officers about: ${params.topic}. Focus on Ahmedabad, actionable insights, and risks.`,
+        query: `Provide a concise infrastructure intelligence brief for BMC officers about: ${params.topic}. Focus on Mumbai, actionable insights, and risks.`,
       },
       options
     ),

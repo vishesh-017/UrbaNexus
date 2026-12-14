@@ -63,7 +63,7 @@ export default function LocationPicker({
   latitude,
   longitude,
   onPick,
-  searchPlaceholder = "Search SG Highway, Law Garden, Maninagar…",
+  searchPlaceholder = "Search Linking Road, Shivaji Park, Kurla…",
   accuracyMeters,
   liveTracking = false,
   liveLocating = false,
@@ -147,7 +147,7 @@ export default function LocationPicker({
               if (results.length) setOpen(true);
             }}
             placeholder={searchPlaceholder}
-            aria-label="Search location in Ahmedabad"
+            aria-label="Search location in Mumbai"
             className="h-11 w-full rounded-xl border border-[var(--border)] bg-white pl-10 pr-10 text-sm outline-none ring-[var(--ring)] focus:ring-2 dark:bg-white/5"
           />
           {searching ? (

@@ -106,7 +106,7 @@ export async function buildOpsInsight(input: {
     input.departmentId ?? categoryToDepartment(input.category);
   const dept =
     departments.find((d) => d.id === deptId) ?? departments[0];
-  const wardName = input.ward ?? "Ahmedabad";
+  const wardName = input.ward ?? "Mumbai";
   const wardMeta = wards.find(
     (w) => w.name.toLowerCase() === wardName.toLowerCase()
   );

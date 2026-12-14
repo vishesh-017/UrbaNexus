@@ -230,7 +230,7 @@ export function AiAnalysisPanel({
               id="issueDetected"
               value={analysis.issueDetected}
               onChange={(e) => patch({ issueDetected: e.target.value })}
-              placeholder="e.g. Deep pothole on SG Highway service road"
+              placeholder="e.g. Deep pothole on Linking Road service road"
             />
           </div>
 

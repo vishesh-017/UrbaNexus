@@ -25,7 +25,7 @@ const EnterpriseMap = dynamic(() => import("@/components/map/enterprise-map"), {
   ssr: false,
   loading: () => (
     <div className="flex h-full min-h-[520px] items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-solid)] text-sm text-[var(--muted)]">
-      Loading Ahmedabad GIS canvas…
+      Loading Mumbai GIS canvas…
     </div>
   ),
 });
@@ -150,7 +150,7 @@ export function MapWorkspace({ framed = false }: { framed?: boolean }) {
             <div className="flex flex-wrap items-center gap-2">
               <MapPinned className="h-4 w-4 shrink-0 text-[var(--brand)]" />
               <h1 className="text-lg font-semibold tracking-tight text-[var(--foreground)] sm:text-xl">
-                Ahmedabad operations map
+                Mumbai operations map
               </h1>
             </div>
             <p className="mt-0.5 text-xs text-[var(--muted)]">

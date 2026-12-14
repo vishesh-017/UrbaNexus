@@ -106,7 +106,7 @@ export default function CitizenReportsPage() {
       <PageHeader
         eyebrow="Citizen tickets"
         title="My reports"
-        description="Every infrastructure ticket you filed with AMC — from CG Road lighting to Vastrapur water pressure and Maninagar drainage."
+        description="Every infrastructure ticket you filed with BMC — from Cadell Road lighting to Andheri West water pressure and Kurla drainage."
         actions={
           <Link href="/citizen/reports/new">
             <Button className="rounded-2xl">

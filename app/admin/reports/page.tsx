@@ -222,13 +222,13 @@ export default function AdminReportsPage() {
                 : "City-wide reports inbox"}
             </h1>
             <span className="rounded-md bg-[var(--brand-soft)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--brand-strong)]">
-              {wardLocked ? "Ward desk" : "AMC HQ"}
+              {wardLocked ? "Ward desk" : "BMC HQ"}
             </span>
           </div>
           <p className="mt-0.5 truncate text-xs text-[var(--muted)]">
             {wardLocked
               ? `Scoped to ${wardLocked.join(", ")} — other wards hidden`
-              : "All Ahmedabad wards · ranked for dispatch"}
+              : "All Mumbai wards · ranked for dispatch"}
           </p>
         </div>
 
@@ -388,7 +388,7 @@ export default function AdminReportsPage() {
       {!loading && !error && reports.length === 0 ? (
         <EmptyState
           title="No reports match"
-          description="Adjust filters or clear them to see the full AMC inbox."
+          description="Adjust filters or clear them to see the full BMC inbox."
           action={
             <Button variant="outline" onClick={clearFilters}>
               Reset filters

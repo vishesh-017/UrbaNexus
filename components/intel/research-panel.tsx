@@ -56,7 +56,7 @@ export function ResearchPanel() {
           <Input
             value={topic}
             onChange={(event) => setTopic(event.target.value)}
-            placeholder="e.g. BRTS last-mile connectivity gaps"
+            placeholder="e.g. Mumbai metro last-mile connectivity gaps"
           />
           <Button onClick={runResearch} disabled={loading || topic.trim().length < 3}>
             {loading ? "Researching…" : "Run Exa"}

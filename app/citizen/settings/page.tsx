@@ -40,7 +40,7 @@ export default function CitizenSettingsPage() {
   }, []);
 
   function savePreferences() {
-    toast.success("Preferences saved for your Ahmedabad civic account");
+    toast.success("Preferences saved for your Mumbai civic account");
   }
 
   if (loading) {
@@ -58,7 +58,7 @@ export default function CitizenSettingsPage() {
       <PageHeader
         eyebrow="Account controls"
         title="Settings"
-        description="Manage contact preferences and alert channels for AMC ticket updates across your ward."
+        description="Manage contact preferences and alert channels for BMC ticket updates across your ward."
       />
 
       <div className="grid gap-4 xl:grid-cols-2">
@@ -131,7 +131,7 @@ export default function CitizenSettingsPage() {
                 {
                   id: "digest",
                   label: "Weekly ward infrastructure digest",
-                  hint: "Vastrapur / citywide hotspot summary",
+                  hint: "Andheri West / citywide hotspot summary",
                   checked: wardDigest,
                   set: setWardDigest,
                 },
@@ -179,7 +179,7 @@ export default function CitizenSettingsPage() {
               <p className="text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
                 Preferred language
               </p>
-              <p className="mt-2 text-sm font-semibold">English · Gujarati labels</p>
+              <p className="mt-2 text-sm font-semibold">English · Maharashtrai labels</p>
             </div>
             <div className="surface-card p-4">
               <p className="text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
@@ -199,7 +199,7 @@ export default function CitizenSettingsPage() {
           </div>
           <p className="mt-2 text-sm text-[var(--muted)]">
             Demo accounts keep credentials local to this Urbanexus session. Production
-            AMC SSO would bind to municipal identity.
+            BMC SSO would bind to municipal identity.
           </p>
           <div className="mt-4 rounded-2xl border border-[var(--border)] bg-white/40 p-4 text-sm dark:bg-white/5">
             <p className="font-semibold">Citizen ID</p>

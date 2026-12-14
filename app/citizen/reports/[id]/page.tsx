@@ -54,11 +54,11 @@ function buildComments(report: InfrastructureReport): MockComment[] {
       author: "Ravi Patel",
       role: "Neighbour · " + report.ward,
       at: report.createdAt,
-      body: `Confirmed this near ${report.address}. Evening traffic from CG Road / BRTS side makes the stretch risky for two-wheelers.`,
+      body: `Confirmed this near ${report.address}. Evening traffic from Cadell Road / local station side makes the stretch risky for two-wheelers.`,
     },
     {
       id: "c2",
-      author: "AMC Field Desk",
+      author: "BMC Field Desk",
       role: "Municipal note",
       at: report.updatedAt,
       body:
@@ -71,7 +71,7 @@ function buildComments(report: InfrastructureReport): MockComment[] {
       author: "Meera Desai",
       role: "Civic volunteer",
       at: report.updatedAt,
-      body: "Similar ponding reported last monsoon near Law Garden underpass — sharing photo timestamps with the ward office.",
+      body: "Similar ponding reported last monsoon near Shivaji Park underpass — sharing photo timestamps with the ward office.",
     },
   ];
 }
@@ -304,7 +304,7 @@ export default function CitizenReportDetailPage() {
           </div>
           <Progress value={statusProgress} className="mt-2" tone="brand" />
           <p className="mt-2 text-xs text-[var(--muted)]">
-            Based on AMC status updates for this ticket
+            Based on BMC status updates for this ticket
           </p>
         </div>
         <div className="glass-card p-5">
@@ -334,7 +334,7 @@ export default function CitizenReportDetailPage() {
                   </li>
                 ))}
                 {resolvePts > 0 ? (
-                  <li>AMC resolved bonus: +{resolvePts}</li>
+                  <li>BMC resolved bonus: +{resolvePts}</li>
                 ) : null}
                 {report.status === "rejected" ? (
                   <li className="text-rose-700 dark:text-rose-300">
@@ -419,7 +419,7 @@ export default function CitizenReportDetailPage() {
           <div className="glass-card p-5 sm:p-6">
             <h2 className="font-display text-xl font-semibold">Resolution history</h2>
             <p className="mt-1 text-sm text-[var(--muted)]">
-              Timeline events from intake through AMC field updates
+              Timeline events from intake through BMC field updates
             </p>
             <div className="mt-5 space-y-4">
               {report.timeline.map((event) => (
@@ -443,7 +443,7 @@ export default function CitizenReportDetailPage() {
               <h2 className="font-display text-xl font-semibold">Ward conversation</h2>
             </div>
             <p className="mt-1 text-sm text-[var(--muted)]">
-              Mock civic notes from neighbours and AMC desk — Ahmedabad context only
+              Mock civic notes from neighbours and BMC desk — Mumbai context only
             </p>
             <div className="mt-4 space-y-3">
               {comments.map((comment) => (
@@ -476,11 +476,11 @@ export default function CitizenReportDetailPage() {
             <div className="flex items-center gap-2 text-[var(--brand)]">
               <ShieldCheck className="h-4 w-4" />
               <h2 className="font-display text-lg font-semibold text-[var(--foreground)]">
-                AMC review status
+                BMC review status
               </h2>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-              Authenticity checks and department triage run on the AMC admin
+              Authenticity checks and department triage run on the BMC admin
               desk after you submit. You will see status updates here as ward
               teams acknowledge and assign the ticket.
             </p>

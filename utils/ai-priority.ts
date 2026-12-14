@@ -8,7 +8,7 @@ const priorityRank: Record<Priority, number> = {
 };
 
 /**
- * Composite AMC queue score (higher = handle sooner).
+ * Composite BMC queue score (higher = handle sooner).
  * Blends Exa priorityScore with severity, authenticity risk, and confidence.
  */
 export function aiQueueScore(report: InfrastructureReport): number {

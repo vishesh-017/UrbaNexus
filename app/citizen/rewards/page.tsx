@@ -104,7 +104,7 @@ export default function CitizenRewardsPage() {
       toast.error(`Need ${reward.pointsCost - points} more points`);
       return;
     }
-    toast.success(`Redemption requested: ${reward.title}. AMC will confirm by SMS.`);
+    toast.success(`Redemption requested: ${reward.title}. BMC will confirm by SMS.`);
   }
 
   if (loading) {
@@ -124,9 +124,9 @@ export default function CitizenRewardsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="AMC civic programme"
+        eyebrow="BMC civic programme"
         title="Civic rewards"
-        description="Earn points for verified reports across Ahmedabad wards. Redeem AMTS passes, Riverfront garden entry, and green-cover workshop seats."
+        description="Earn points for verified reports across Mumbai wards. Redeem BEST passes, Marine Drive garden entry, and green-cover workshop seats."
       />
 
       <PointsCriteriaCard />
@@ -196,7 +196,7 @@ export default function CitizenRewardsPage() {
             {
               id: "resolved",
               title: "Resolved tickets",
-              blurb: "AMC-closed genuine reports from your filings.",
+              blurb: "BMC-closed genuine reports from your filings.",
               current: profile?.resolvedCount ?? 0,
               target: 3,
             },
@@ -260,7 +260,7 @@ export default function CitizenRewardsPage() {
             </h2>
             <p className="mt-1 max-w-xl text-sm text-[var(--muted)]">
               Monsoon alerts, ward guardianship, and sustained reporting — unlock
-              as you contribute across Ahmedabad.
+              as you contribute across Mumbai.
             </p>
           </div>
           <p className="text-sm font-medium text-[var(--muted)]">
@@ -358,7 +358,7 @@ export default function CitizenRewardsPage() {
       <div className="glass-card p-5 sm:p-6">
         <h2 className="font-display text-xl font-semibold">Redeemable rewards</h2>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Partner benefits from AMC civic participation programme.
+          Partner benefits from BMC civic participation programme.
         </p>
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
           {rewards.map((reward) => {

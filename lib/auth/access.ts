@@ -52,7 +52,7 @@ export function scopeReportsForSession(
 }
 
 export function adminShellTitle(session: SessionUser): string {
-  if (session.adminScope === "city") return "AMC City Ops";
+  if (session.adminScope === "city") return "BMC City Ops";
   const ward = session.managedWards?.[0] ?? session.ward;
   return `${ward} Ward Ops`;
 }

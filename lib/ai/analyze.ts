@@ -260,7 +260,7 @@ function confidenceFromSignals(input: {
   if (looksGibberish(input.title) || looksGibberish(input.description)) {
     confidence = Math.min(confidence, 0.38);
   }
-  if (/\d|sg highway|brts|maninagar|cg road|vastrapur|thaltej/i.test(
+  if (/\d|sg highway|brts|kurla|cg road|andheriwest|bandrawest/i.test(
     `${input.title} ${input.description}`
   )) {
     confidence += 0.05;
@@ -348,7 +348,7 @@ export function fallbackAnalysis(input: {
     suggestedDepartment,
     suggestedPriority: base.severity,
     issueDetected,
-    summary: `AMC triage brief for "${input.title}": ${issueDetected} in Ahmedabad (${input.ward ?? "citywide"}). Predicted risk: ${base.severity}. Authenticity: ${authenticity.authenticity.replace("_", " ")}. Confidence ${Math.round(confidence * 100)}%. Photo: ${scan?.imageRelevant ?? "not scanned"} (${Math.round((scan?.imageRelevanceScore ?? 0) * 100)}%). Origin: ${scan?.imageOrigin ?? "n/a"}. Recommended routing to ${suggestedDepartment} with priority score ${priorityScore}/100.`,
+    summary: `BMC triage brief for "${input.title}": ${issueDetected} in Mumbai (${input.ward ?? "citywide"}). Predicted risk: ${base.severity}. Authenticity: ${authenticity.authenticity.replace("_", " ")}. Confidence ${Math.round(confidence * 100)}%. Photo: ${scan?.imageRelevant ?? "not scanned"} (${Math.round((scan?.imageRelevanceScore ?? 0) * 100)}%). Origin: ${scan?.imageOrigin ?? "n/a"}. Recommended routing to ${suggestedDepartment} with priority score ${priorityScore}/100.`,
     confidence,
     authenticity: authenticity.authenticity,
     authenticityScore: authenticity.authenticityScore,
@@ -474,7 +474,29 @@ function extractLabeled(text: string, label: string): string | null {
   return match?.[1]?.split("\n")[0]?.trim() || null;
 }
 
-/** Exa-only infrastructure triage + authenticity + photo relevance for AMC reports. */
+function trustLiveCapture(
+  analysis: AiAnalysis,
+  signals?: VisualSignals
+): AiAnalysis {
+  if (!signals?.liveCapture) return analysis;
+  return {
+    ...analysis,
+    liveCapture: true,
+    authenticity: "likely_true",
+    authenticityScore: Math.max(analysis.authenticityScore, 0.94),
+    confidence: Math.max(analysis.confidence, 0.92),
+    imageOrigin: "likely_photo",
+    imageOriginScore: Math.max(analysis.imageOriginScore ?? 0, 0.97),
+    imageNotes:
+      analysis.imageNotes ??
+      "Live GPS camera photo. High confidence this image is a real on-site capture.",
+    imageWarnings: (analysis.imageWarnings ?? []).filter(
+      (warning) => !/ai-generated|ai-edited|synthetic|stock|filtered/i.test(warning)
+    ),
+  };
+}
+
+/** Exa-only infrastructure triage + authenticity + photo relevance for BMC reports. */
 export async function analyzeInfrastructure(input: {
   title: string;
   description: string;
@@ -497,11 +519,12 @@ export async function analyzeInfrastructure(input: {
     const [triage, standards] = await Promise.all([
       answer({
         query: [
-          "You are verifying a citizen infrastructure report for Ahmedabad Municipal Corporation (AMC).",
+          "You are verifying a citizen infrastructure report for Brihanmumbai Municipal Corporation (BMC).",
           "Predict risk level (critical / high / medium / low), model confidence, authenticity, and routing.",
           "Critical = imminent safety / major service failure. Medium = notable inconvenience needing scheduled fix.",
           "Department rules: pothole / asphalt / pavement damage → roads. Clogged drain / waterlogging / sewage / sinkhole cave-in → drainage. Do NOT send potholes to drainage.",
           "Use photo scan signals when present. If photo is not_relevant or possibly AI-generated, lower authenticity and flag mismatch.",
+          "If LiveCapture is yes, the photo was taken on the device camera with GPS at that moment — treat the image as a real photo with high authenticity.",
           "Respond with short labeled lines exactly like:",
           "Authenticity: likely_true | possibly_fake | uncertain",
           "AuthenticityScore: 0-100",
@@ -518,7 +541,7 @@ export async function analyzeInfrastructure(input: {
           "",
           `Title: ${input.title}`,
           `Category: ${input.category}`,
-          `Ward: ${input.ward ?? "Ahmedabad"}`,
+          `Ward: ${input.ward ?? "Mumbai"}`,
           `Description: ${input.description}`,
           `PhotoRelevant: ${imageScan.imageRelevant}`,
           `PhotoRelevanceScore: ${Math.round(imageScan.imageRelevanceScore * 100)}`,
@@ -529,6 +552,7 @@ export async function analyzeInfrastructure(input: {
           `PhotoDepartmentHint: ${imageScan.imageDepartmentHint}`,
           `PhotoNotes: ${imageScan.imageNotes}`,
           `PhotoWarnings: ${imageScan.imageWarnings.join("; ") || "none"}`,
+          `LiveCapture: ${input.visualSignals?.liveCapture ? "yes" : "no"}`,
         ].join("\n"),
       }),
       research({
@@ -654,7 +678,7 @@ export async function analyzeInfrastructure(input: {
           ? "uncertain"
           : authenticity;
 
-    return {
+    const built = {
       detection:
         extractLabeled(text, "Detection") || heuristic.detection,
       damageClass:
@@ -685,8 +709,9 @@ export async function analyzeInfrastructure(input: {
       imageNotes: imageScan.imageNotes,
       imageWarnings: imageScan.imageWarnings,
     };
+    return trustLiveCapture(built, input.visualSignals);
   } catch {
-    return heuristic;
+    return trustLiveCapture(heuristic, input.visualSignals);
   }
 }
 

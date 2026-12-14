@@ -80,7 +80,7 @@ export default function AdminUrbanPulsePage() {
           Urban Pulse
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
-          Composite city vitality index for Ahmedabad — blending infrastructure
+          Composite city vitality index for Mumbai — blending infrastructure
           health, department efficiency, and citizen participation.
         </p>
       </div>

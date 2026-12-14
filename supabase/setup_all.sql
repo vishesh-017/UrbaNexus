@@ -29,7 +29,7 @@ create table if not exists public.wards (
   name text not null unique,
   zone text not null,
   population integer not null default 0,
-  center jsonb not null default '{"lat":23.02,"lng":72.57}',
+  center jsonb not null default '{"lat":19.076,"lng":72.8777}',
   boundary jsonb not null default '[]',
   health_score integer not null default 70,
   open_issues integer not null default 0

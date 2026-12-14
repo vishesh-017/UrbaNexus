@@ -38,7 +38,7 @@ export function ReportForm() {
       description: "",
       category: "roads",
       priority: "medium",
-      ward: "Ellisbridge",
+      ward: "Dadar",
       latitude: siteConfig.mapCenter.lat,
       longitude: siteConfig.mapCenter.lng,
     },
@@ -64,7 +64,7 @@ export function ReportForm() {
         throw new Error(payload.message || payload.error || "Failed to submit");
       }
 
-      setMessage("Report submitted to Urbanexus. AMC ops can triage it from the dashboard.");
+      setMessage("Report submitted to Urbanexus. BMC ops can triage it from the dashboard.");
       reset({
         ...values,
         title: "",
@@ -79,7 +79,7 @@ export function ReportForm() {
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor="title">Issue title</Label>
-        <Input id="title" placeholder="Pothole near SG Highway exit" {...register("title")} />
+        <Input id="title" placeholder="Pothole near Linking Road exit" {...register("title")} />
         {errors.title && <p className="text-xs text-red-600">{errors.title.message}</p>}
       </div>
 
@@ -152,7 +152,7 @@ export function ReportForm() {
       </div>
 
       <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-        {isSubmitting ? "Submitting…" : "Submit to AMC"}
+        {isSubmitting ? "Submitting…" : "Submit to BMC"}
       </Button>
 
       {message && <p className="text-sm text-teal-700">{message}</p>}

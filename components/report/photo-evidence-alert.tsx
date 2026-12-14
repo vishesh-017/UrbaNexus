@@ -136,7 +136,7 @@ export function PhotoEvidenceAlert({
             </ul>
           ) : null}
           <p className="text-[11px] font-medium text-[var(--muted)]">
-            Suggested AMC action: hold dispatch · request re-upload · or reject /
+            Suggested BMC action: hold dispatch · request re-upload · or reject /
             flag citizen if repeat abuse.
           </p>
         </div>

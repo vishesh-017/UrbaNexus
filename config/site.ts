@@ -2,12 +2,12 @@ export const siteConfig = {
   name: "Urbanexus",
   shortName: "Urbanexus",
   description:
-    "AI-powered Urban Infrastructure Intelligence Platform for Ahmedabad Municipal Corporation (AMC).",
-  city: "Ahmedabad",
-  organization: "Ahmedabad Municipal Corporation",
+    "AI-powered Urban Infrastructure Intelligence Platform for Brihanmumbai Municipal Corporation (BMC).",
+  city: "Mumbai",
+  organization: "Brihanmumbai Municipal Corporation",
   mapCenter: {
-    lat: 23.0225,
-    lng: 72.5714,
+    lat: 19.076,
+    lng: 72.8777,
   },
-  mapZoom: 12,
+  mapZoom: 11,
 } as const;

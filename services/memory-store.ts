@@ -166,8 +166,8 @@ export function memoryModerateUser(input: {
             : "Account removed",
     body:
       input.action === "reinstate"
-        ? "Your Urbanexus citizen account has been reinstated by AMC."
-        : `AMC moderation (${input.action}): ${reason}`,
+        ? "Your Urbanexus citizen account has been reinstated by BMC."
+        : `BMC moderation (${input.action}): ${reason}`,
     createdAt: now,
     read: false,
     href: "/citizen/profile",
@@ -296,7 +296,7 @@ export function memoryCreateReport(
     id: `n-${Date.now()}`,
     userId: input.citizenId,
     title: "Report submitted",
-    body: `Your report "${report.title}" is in the AMC queue · +${breakdown.total} civic points.`,
+    body: `Your report "${report.title}" is in the BMC queue · +${breakdown.total} civic points.`,
     createdAt: now,
     read: false,
     href: `/citizen/reports/${report.id}`,
@@ -360,7 +360,7 @@ export function memoryUpdateReport(
       title: patch.timelineNote ?? `Status updated to ${patch.status}`,
       description:
         (patch.timelineNote ?? `Report moved to ${patch.status}.`) + pointsNote,
-      actor: patch.actor ?? "AMC Ops",
+      actor: patch.actor ?? "BMC Ops",
       status: patch.status,
     });
   }

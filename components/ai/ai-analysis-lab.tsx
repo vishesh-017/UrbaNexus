@@ -40,27 +40,27 @@ const categories: ReportCategory[] = [
 const samples = [
   {
     label: "Pothole · Roads",
-    title: "Deep pothole cluster on SG Highway service road",
+    title: "Deep pothole cluster on Linking Road service road",
     description:
-      "Three consecutive potholes near ISKCON crossroads on the service lane. Two-wheeler skids reported during morning peak near Thaltej.",
+      "Three consecutive potholes near Bandstand on the service lane. Two-wheeler skids reported during morning peak near Bandra West.",
     category: "roads" as ReportCategory,
-    ward: "Thaltej",
+    ward: "Bandra West",
   },
   {
     label: "Waterlogging · Drainage",
     title: "Underpass waterlogging after overnight rain",
     description:
-      "Knee-deep waterlogging at Maninagar underpass after monsoon shower. Drainage grate clogged with plastic and silt; traffic diverted.",
+      "Knee-deep waterlogging at Kurla underpass after monsoon shower. Drainage grate clogged with plastic and silt; traffic diverted.",
     category: "drainage" as ReportCategory,
-    ward: "Maninagar",
+    ward: "Kurla",
   },
   {
     label: "Streetlight · Electrical",
-    title: "Dark stretch of streetlights on CG Road",
+    title: "Dark stretch of streetlights on Cadell Road",
     description:
-      "Four consecutive streetlights out near Ellisbridge turning, creating a dark corridor for pedestrians after 8 PM.",
+      "Four consecutive streetlights out near Dadar turning, creating a dark corridor for pedestrians after 8 PM.",
     category: "lighting" as ReportCategory,
-    ward: "Ellisbridge",
+    ward: "Dadar",
   },
 ];
 
@@ -236,7 +236,7 @@ export function AiAnalysisLab() {
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
               Exa AI ranks authenticity, estimates how long tickets take, and
-              highlights stretched AMC desks — so officers act on signal, not noise.
+              highlights stretched BMC desks — so officers act on signal, not noise.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <button
@@ -503,7 +503,7 @@ export function AiAnalysisLab() {
               </h2>
             </div>
             <p className="text-sm text-[var(--muted)]">
-              Run Exa triage plus operational math on live AMC backlog — ETA,
+              Run Exa triage plus operational math on live BMC backlog — ETA,
               cluster risk, department stretch, authenticity, and action.
             </p>
 
@@ -633,7 +633,7 @@ export function AiAnalysisLab() {
                 </h3>
                 <p className="mt-2 max-w-sm text-sm text-[var(--muted)]">
                   Run a sample to see clearance ETA, department backlog risk,
-                  similar open tickets, authenticity, and a concrete AMC action.
+                  similar open tickets, authenticity, and a concrete BMC action.
                 </p>
               </div>
             )}

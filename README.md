@@ -1,6 +1,6 @@
 # Urbanexus
 
-AI-powered Urban Infrastructure Intelligence Platform for **Ahmedabad Municipal Corporation (AMC) that help the citizen to share problem with main auth**.
+AI-powered Urban Infrastructure Intelligence Platform for **Brihanmumbai Municipal Corporation (BMC) that help the citizen to share problem with main auth**.
 
 ## Stack
 
@@ -15,7 +15,7 @@ AI-powered Urban Infrastructure Intelligence Platform for **Ahmedabad Municipal 
 | Role | Email | Password |
 |------|-------|----------|
 | Citizen | `aarav.sharma@gmail.com` | `demo1234` |
-| Admin | `admin@amc.gov.in` | `admin1234` |
+| Admin | `admin@mcgm.gov.in` | `admin1234` |
 
 ## Quick start
 

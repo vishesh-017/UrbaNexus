@@ -17,7 +17,7 @@ const body = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} | AMC Infrastructure Intelligence`,
+    default: `${siteConfig.name} | BMC Infrastructure Intelligence`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,

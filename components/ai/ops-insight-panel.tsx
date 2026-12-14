@@ -117,12 +117,12 @@ export function OpsInsightPanel({ ops }: { ops: OpsInsight }) {
       </div>
 
       {ops.safetyFlags.length ? (
-        <div className="rounded-2xl border border-amber-300/50 bg-amber-50/80 p-4 dark:border-amber-500/30 dark:bg-amber-500/10">
-          <div className="flex items-center gap-2 text-amber-800 dark:text-amber-200">
+        <div className="rounded-2xl border border-amber-300/60 bg-amber-50 p-4">
+          <div className="flex items-center gap-2 text-amber-900">
             <ShieldAlert className="h-4 w-4" />
             <p className="text-sm font-semibold">Safety / urgency signals</p>
           </div>
-          <ul className="mt-2 space-y-1.5 text-sm text-amber-900/90 dark:text-amber-100/90">
+          <ul className="mt-2 space-y-1.5 text-sm text-amber-950">
             {ops.safetyFlags.map((flag) => (
               <li key={flag} className="flex gap-2">
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -137,7 +137,7 @@ export function OpsInsightPanel({ ops }: { ops: OpsInsight }) {
         <div className="flex items-center gap-2 text-[var(--brand)]">
           <Sparkles className="h-4 w-4" />
           <p className="text-sm font-semibold text-[var(--foreground)]">
-            Recommended AMC action
+            Recommended BMC action
           </p>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">

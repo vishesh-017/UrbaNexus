@@ -31,15 +31,19 @@ import {
   assessEvidencePhoto,
   type VisualSignals,
 } from "@/lib/ai/image-scan";
-import { isNearAhmedabad, nearestWard } from "@/utils/geo";
+import { nearestWard } from "@/utils/geo";
 import { compressImageFile } from "@/utils/image-evidence";
 import { cacheReport } from "@/utils/report-cache";
+import {
+  LivePhotoCapture,
+  type LivePhotoFix,
+} from "@/components/report/live-photo-capture";
 
 const LocationPicker = dynamic(() => import("@/components/map/location-picker"), {
   ssr: false,
   loading: () => (
     <div className="flex h-72 items-center justify-center rounded-2xl border border-[var(--border)] bg-white/40 text-sm text-[var(--muted)] dark:bg-white/5">
-      Loading Ahmedabad map pin…
+      Loading Mumbai map pin…
     </div>
   ),
 });
@@ -78,10 +82,10 @@ export default function NewCitizenReportPage() {
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState<ReportCategory>("roads");
   const [priority, setPriority] = useState<Priority>("medium");
-  const [wardName, setWardName] = useState("Vastrapur");
-  const [address, setAddress] = useState("Near Vastrapur Lake, Ahmedabad");
-  const [latitude, setLatitude] = useState(23.0387);
-  const [longitude, setLongitude] = useState(72.5289);
+  const [wardName, setWardName] = useState("Andheri West");
+  const [address, setAddress] = useState("Near Lokhandwala Complex, Mumbai");
+  const [latitude, setLatitude] = useState(19.1363);
+  const [longitude, setLongitude] = useState(72.8296);
   const [locationPinned, setLocationPinned] = useState(false);
   const [locationSource, setLocationSource] = useState<"manual" | "gps" | null>(
     null
@@ -177,14 +181,6 @@ export default function NewCitizenReportPage() {
       longitude: number;
       accuracy: number;
     }) => {
-      if (!isNearAhmedabad(fix.latitude, fix.longitude)) {
-        toast.error(
-          "GPS is outside Ahmedabad metro — pin the issue on the map instead"
-        );
-        setFollowLive(false);
-        gps.stopTracking();
-        return;
-      }
       setLatitude(Number(fix.latitude.toFixed(5)));
       setLongitude(Number(fix.longitude.toFixed(5)));
       setGpsAccuracy(fix.accuracy);
@@ -271,6 +267,54 @@ export default function NewCitizenReportPage() {
       });
   }, [title, description, category]);
 
+  const addLiveCapture = useCallback(
+    (file: File, fix: LivePhotoFix) => {
+      setUploading(true);
+      setUploadProgress(20);
+      void compressImageFile(file)
+        .then(({ dataUrl, signals }) => {
+          const stamped = {
+            ...signals,
+            liveCapture: true,
+            captureLat: fix.latitude,
+            captureLng: fix.longitude,
+            captureAccuracy: fix.accuracy,
+            fileName: file.name,
+          };
+          const scan = assessEvidencePhoto(stamped, {
+            title,
+            description,
+            category,
+          });
+          setPreviews((prev) =>
+            [
+              {
+                id: file.name,
+                name: "Live location photo",
+                dataUrl,
+                signals: stamped,
+                scan,
+              },
+              ...prev,
+            ].slice(0, 6)
+          );
+          applyGpsFix(fix);
+          setUploadProgress(100);
+          toast.success(
+            "Live photo saved — high confidence this image is real"
+          );
+        })
+        .catch(() => toast.error("Could not save the live photo"))
+        .finally(() => {
+          window.setTimeout(() => {
+            setUploading(false);
+            setUploadProgress(0);
+          }, 300);
+        });
+    },
+    [title, description, category, applyGpsFix]
+  );
+
   function applyLocationPick(pick: {
     latitude: number;
     longitude: number;
@@ -323,7 +367,7 @@ export default function NewCitizenReportPage() {
     );
     if (evidenceRisk) {
       const proceed = window.confirm(
-        "This photo looks unrelated or possibly AI-generated. AMC may reject or deprioritize the ticket. Submit anyway?"
+        "This photo looks unrelated or possibly AI-generated. BMC may reject or deprioritize the ticket. Submit anyway?"
       );
       if (!proceed) return;
     }
@@ -349,7 +393,9 @@ export default function NewCitizenReportPage() {
           priority,
           imageUrl: imageUrls[0],
           imageUrls: imageUrls.length ? imageUrls : undefined,
-          visualSignals: previews[0]?.signals,
+          visualSignals:
+            previews.find((p) => p.signals.liveCapture)?.signals ??
+            previews[0]?.signals,
           runAi: true,
         }),
       });
@@ -363,7 +409,7 @@ export default function NewCitizenReportPage() {
       }
       const created = json.data.report;
       cacheReport(created);
-      toast.success("Report submitted — AMC will review and update status");
+      toast.success("Report submitted — BMC will review and update status");
       router.push(`/citizen/reports/${created.id}`);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Submission failed");
@@ -391,9 +437,9 @@ export default function NewCitizenReportPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="AMC civic intake"
+        eyebrow="BMC civic intake"
         title="Report an infrastructure issue"
-        description="Upload photos for any ward in Ahmedabad — your home ward does not matter. The selected issue ward’s AMC desk receives the ticket with AI triage."
+        description="Upload photos for any ward in Mumbai — your home ward does not matter. The selected issue ward’s BMC desk receives the ticket with AI triage."
       />
 
       <div className="glass-card p-4 sm:p-5">
@@ -448,15 +494,15 @@ export default function NewCitizenReportPage() {
                   </h2>
                   <p className="mt-1 max-w-xl text-sm text-[var(--muted)]">
                     Photograph the defect itself — road, drain, lamp, or pipe.
-                    Selfies and AI images are flagged for AMC officers.
+                    Selfies and AI images are flagged for BMC officers.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200 dark:bg-teal-500/10 dark:text-teal-100 dark:ring-teal-500/30">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-800 ring-1 ring-teal-200">
                     <Camera className="h-3 w-3" />
                     Site photo
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-800 ring-1 ring-rose-200 dark:bg-rose-500/10 dark:text-rose-100 dark:ring-rose-500/30">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-[11px] font-semibold text-rose-800 ring-1 ring-rose-200">
                     <ShieldAlert className="h-3 w-3" />
                     No selfie / AI art
                   </span>
@@ -501,6 +547,22 @@ export default function NewCitizenReportPage() {
                 />
               </label>
 
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[var(--border)] bg-white/70 px-4 py-3 dark:bg-white/5">
+                <div>
+                  <p className="text-sm font-semibold text-[var(--foreground)]">
+                    Or take a live photo here
+                  </p>
+                  <p className="text-xs text-[var(--muted)]">
+                    Uses your camera and GPS together. Officers treat it as
+                    high-confidence real evidence.
+                  </p>
+                </div>
+                <LivePhotoCapture
+                  disabled={uploading}
+                  onCaptured={addLiveCapture}
+                />
+              </div>
+
               {uploading ? (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs text-[var(--muted)]">
@@ -515,6 +577,7 @@ export default function NewCitizenReportPage() {
                 <div className="space-y-3">
                   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                     {previews.map((file) => {
+                      const live = Boolean(file.signals.liveCapture);
                       const bad =
                         file.scan.imageRelevant === "not_relevant" ||
                         file.scan.imageOrigin === "possibly_ai_generated";
@@ -525,10 +588,14 @@ export default function NewCitizenReportPage() {
                       const headline = bad
                         ? file.scan.imageOrigin === "possibly_ai_generated"
                           ? "Possibly AI-generated"
-                          : "Not a proper site photo"
+                          : live
+                            ? "Live photo is real, but it does not show the issue"
+                            : "Not a proper site photo"
                         : watch
                           ? "Needs a clearer site photo"
-                          : "Looks like usable evidence";
+                          : live
+                            ? "Live location photo · high confidence real"
+                            : "Looks like usable evidence";
                       return (
                         <article
                           key={file.id}
@@ -577,10 +644,10 @@ export default function NewCitizenReportPage() {
                               <p
                                 className={`text-sm font-semibold ${
                                   bad
-                                    ? "text-rose-800 dark:text-rose-200"
+                                    ? "text-rose-800"
                                     : watch
-                                      ? "text-amber-900 dark:text-amber-100"
-                                      : "text-emerald-800 dark:text-emerald-200"
+                                      ? "text-amber-900"
+                                      : "text-emerald-800"
                                 }`}
                               >
                                 {headline}
@@ -603,6 +670,11 @@ export default function NewCitizenReportPage() {
                                     ? "Relevant"
                                     : "Unclear"}
                               </Badge>
+                              {live ? (
+                                <Badge tone="success" className="normal-case">
+                                  Live GPS · genuine
+                                </Badge>
+                              ) : null}
                               <Badge
                                 tone={
                                   file.scan.imageOrigin === "likely_photo"
@@ -636,12 +708,12 @@ export default function NewCitizenReportPage() {
                       p.scan.imageRelevant === "not_relevant" ||
                       p.scan.imageOrigin === "possibly_ai_generated"
                   ) ? (
-                    <div className="rounded-[20px] border border-rose-200 bg-rose-50/90 px-4 py-3 dark:border-rose-500/30 dark:bg-rose-500/10">
-                      <p className="flex items-center gap-2 text-sm font-semibold text-rose-900 dark:text-rose-100">
+                    <div className="rounded-[20px] border border-rose-200 bg-rose-50/90 px-4 py-3">
+                      <p className="flex items-center gap-2 text-sm font-semibold text-rose-900">
                         <ShieldAlert className="h-4 w-4" />
-                        AMC officers will see this photo as improper evidence
+                        BMC officers will see this photo as improper evidence
                       </p>
-                      <ul className="mt-2 space-y-1 text-xs text-rose-900/90 dark:text-rose-100/90">
+                      <ul className="mt-2 space-y-1 text-xs text-rose-900">
                         {Array.from(
                           new Set(
                             previews.flatMap((p) => p.scan.imageWarnings)
@@ -652,13 +724,13 @@ export default function NewCitizenReportPage() {
                             <li key={w}>· {w}</li>
                           ))}
                       </ul>
-                      <p className="mt-2 text-[11px] text-rose-800/80 dark:text-rose-200/80">
+                      <p className="mt-2 text-[11px] text-rose-800">
                         Replace with a clear photo of the pothole, drain, or lamp
-                        before submitting for faster AMC action.
+                        before submitting for faster BMC action.
                       </p>
                     </div>
                   ) : previews.some((p) => p.scan.imageWarnings.length) ? (
-                    <div className="rounded-[20px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
+                    <div className="rounded-[20px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
                       <p className="font-semibold">Evidence tip</p>
                       <ul className="mt-1 space-y-0.5 text-xs">
                         {Array.from(
@@ -676,7 +748,7 @@ export default function NewCitizenReportPage() {
                 </div>
               ) : (
                 <p className="rounded-[20px] border border-dashed border-[var(--border)] bg-white/40 px-4 py-3 text-sm text-[var(--muted)] dark:bg-white/5">
-                  No photos yet — you can continue, but a real site photo helps AMC
+                  No photos yet — you can continue, but a real site photo helps BMC
                   verify and clear the ticket faster.
                 </p>
               )}
@@ -688,8 +760,8 @@ export default function NewCitizenReportPage() {
               <div>
                 <h2 className="font-display text-xl font-semibold">Issue details</h2>
                 <p className="mt-1 text-sm text-[var(--muted)]">
-                  Use landmarks AMC crews know — ISKCON crossroads, Himalaya Mall,
-                  Law Garden, or Sabarmati Riverfront access roads.
+                  Use landmarks BMC crews know — Bandstand crossroads, Infiniti Mall,
+                  Shivaji Park, or Marine Drive access roads.
                 </p>
               </div>
 
@@ -699,7 +771,7 @@ export default function NewCitizenReportPage() {
                   id="title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Pothole cluster near ISKCON crossroads"
+                  placeholder="Pothole cluster near Bandstand, Bandra West"
                 />
               </div>
 
@@ -745,7 +817,7 @@ export default function NewCitizenReportPage() {
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="ward">Issue ward (any Ahmedabad ward)</Label>
+                  <Label htmlFor="ward">Issue ward (any Mumbai ward)</Label>
                   <select
                     id="ward"
                     className={selectClass}
@@ -754,7 +826,7 @@ export default function NewCitizenReportPage() {
                   >
                     {(wards.length
                       ? wards.map((w) => w.name)
-                      : ["Vastrapur", "Thaltej", "Ellisbridge", "Maninagar"]
+                      : ["Andheri West", "Bandra West", "Dadar", "Kurla"]
                     ).map((name) => (
                       <option key={name} value={name}>
                         {name}
@@ -763,7 +835,7 @@ export default function NewCitizenReportPage() {
                   </select>
                   <p className="text-xs text-[var(--muted)]">
                     Your home ward does not limit this — pick the ward where the
-                    problem is. That ward&apos;s AMC desk receives the ticket.
+                    problem is. That ward&apos;s BMC desk receives the ticket.
                   </p>
                 </div>
                 <div className="space-y-2">
@@ -772,7 +844,7 @@ export default function NewCitizenReportPage() {
                     id="address"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
-                    placeholder="Opposite Himalaya Mall, Drive-In Road"
+                    placeholder="Opposite Infiniti Mall, Andheri West"
                   />
                 </div>
               </div>
@@ -951,8 +1023,8 @@ export default function NewCitizenReportPage() {
               </li>
             </ul>
             <p className="text-xs text-[var(--muted)]">
-              After you submit, AMC systems run Exa authenticity and priority
-              scoring automatically in the backend. Citizens do not manage AMC
+              After you submit, BMC systems run Exa authenticity and priority
+              scoring automatically in the backend. Citizens do not manage BMC
               triage actions here.
             </p>
             <Button
@@ -970,7 +1042,7 @@ export default function NewCitizenReportPage() {
                 ? "Submitting…"
                 : !locationPinned
                   ? "Pin location to submit"
-                  : "Submit report to AMC"}
+                  : "Submit report to BMC"}
             </Button>
           </div>
         </aside>

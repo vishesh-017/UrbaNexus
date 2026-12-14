@@ -14,7 +14,7 @@ const features = [
   {
     icon: ShieldCheck,
     title: "Authenticity check",
-    body: "Exa scores whether a citizen report looks genuine, uncertain, or possibly fake before AMC dispatch.",
+    body: "Exa scores whether a citizen report looks genuine, uncertain, or possibly fake before BMC dispatch.",
     usage: "Used on every new report submit and admin re-triage.",
   },
   {
@@ -33,7 +33,7 @@ const features = [
     icon: Route,
     title: "Department routing",
     body: "Maps potholes to Roads, waterlogging to Drainage, lighting to Electrical, and more.",
-    usage: "Pre-fills AMC desk assignment; officers can still override.",
+    usage: "Pre-fills BMC desk assignment; officers can still override.",
   },
   {
     icon: GitCompareArrows,
@@ -44,7 +44,7 @@ const features = [
   {
     icon: Search,
     title: "Exa research briefs",
-    body: "Ahmedabad-focused infrastructure research with citations for monsoon, mobility, and utilities.",
+    body: "Mumbai-focused infrastructure research with citations for monsoon, mobility, and utilities.",
     usage: "Intel / AI Lab research tab for planning context.",
   },
 ];

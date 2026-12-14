@@ -71,7 +71,7 @@ export function AiVsActualPanel({
         </div>
         <p className="mt-2 text-sm text-[var(--muted)]">
           No AI triage yet. Run Exa authenticity triage to generate confidence and
-          risk prediction, then compare with the live AMC assignment.
+          risk prediction, then compare with the live BMC assignment.
         </p>
       </div>
     );
@@ -94,7 +94,7 @@ export function AiVsActualPanel({
           </div>
           {!compact ? (
             <p className="mt-1 text-sm text-[var(--muted)]">
-              Exa risk prediction and confidence compared with the current AMC
+              Exa risk prediction and confidence compared with the current BMC
               priority and department.
             </p>
           ) : null}

@@ -29,15 +29,15 @@ export async function GET(request: Request) {
     url.searchParams.set("addressdetails", "1");
     url.searchParams.set("limit", "8");
     url.searchParams.set("countrycodes", "in");
-    url.searchParams.set("q", `${parsed.data.q}, Ahmedabad, Gujarat`);
-    // Ahmedabad bounding box (left, top, right, bottom)
-    url.searchParams.set("viewbox", "72.40,23.20,72.75,22.90");
+    url.searchParams.set("q", `${parsed.data.q}, Mumbai, Maharashtra`);
+    // Mumbai bounding box (left, top, right, bottom)
+    url.searchParams.set("viewbox", "72.77,19.28,72.98,18.89");
     url.searchParams.set("bounded", "1");
 
     const response = await fetch(url.toString(), {
       headers: {
         Accept: "application/json",
-        "User-Agent": "Urbanexus-AMC/1.0 (hackathon; contact@urbanexus.local)",
+        "User-Agent": "Urbanexus-BMC/1.0 (hackathon; contact@urbanexus.local)",
       },
       cache: "no-store",
     });

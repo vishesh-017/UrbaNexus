@@ -82,7 +82,7 @@ type Props = {
   onSelect?: (id: string) => void;
 };
 
-function FitAhmedabad({ reports }: { reports: InfrastructureReport[] }) {
+function FitMumbai({ reports }: { reports: InfrastructureReport[] }) {
   const map = useMap();
   const fitted = useRef(false);
 
@@ -168,7 +168,7 @@ function ClusterLayer({
   return null;
 }
 
-/** Density-aware heat layer — works even with a small Ahmedabad ticket set. */
+/** Density-aware heat layer — works even with a small Mumbai ticket set. */
 function HeatLayer({
   reports,
   enabled,
@@ -244,13 +244,13 @@ export default function EnterpriseMap({
       zoomControl={false}
     >
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> · &copy; <a href="https://carto.com/">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-        subdomains="abcd"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        subdomains="abc"
       />
       <ZoomControl position="topright" />
 
-      <FitAhmedabad reports={reports} />
+      <FitMumbai reports={reports} />
       <FlyToSelected report={selected} />
 
       {showBoundaries &&

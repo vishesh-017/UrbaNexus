@@ -41,6 +41,10 @@ const visualSignalsSchema = z
     saturationMean: z.number().optional(),
     paletteEntropy: z.number().optional(),
     fileName: z.string().optional(),
+    liveCapture: z.boolean().optional(),
+    captureLat: z.number().optional(),
+    captureLng: z.number().optional(),
+    captureAccuracy: z.number().optional(),
   })
   .optional();
 
@@ -84,6 +88,7 @@ const aiSchema = z.object({
   imageIssueHint: z.string().optional(),
   imageNotes: z.string().optional(),
   imageWarnings: z.array(z.string()).optional(),
+  liveCapture: z.boolean().optional(),
 });
 
 const createSchema = z.object({
@@ -102,8 +107,8 @@ const createSchema = z.object({
   ward: z.string().min(2).max(80),
   wardId: z.string().optional(),
   address: z.string().min(4).max(240),
-  latitude: z.number().min(22).max(24),
-  longitude: z.number().min(72).max(73.5),
+  latitude: z.number().min(-90).max(90),
+  longitude: z.number().min(-180).max(180),
   imageUrl: imageRef.optional(),
   imageUrls: z.array(imageRef).max(6).optional(),
   visualSignals: visualSignalsSchema,
@@ -217,7 +222,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // AI triage runs server-side for the AMC admin desk — never required for create.
+    // AI triage runs server-side for the BMC admin desk — never required for create.
     let analysis: AiAnalysis | undefined =
       parsed.data.runAi === false ? parsed.data.ai : undefined;
 
@@ -255,7 +260,7 @@ export async function POST(request: Request) {
       latitude: parsed.data.latitude,
       longitude: parsed.data.longitude,
       citizenId: session?.id ?? "user-citizen-1",
-      citizenName: session?.name ?? "Ahmedabad Citizen",
+      citizenName: session?.name ?? "Mumbai Citizen",
       departmentId: analysis?.suggestedDepartment ?? "roads",
       imageUrl,
       imageUrls,

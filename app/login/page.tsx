@@ -23,25 +23,25 @@ const demos = [
     role: "Citizen",
     email: "aarav.sharma@gmail.com",
     password: "demo1234",
-    note: "Any ward reports · home Vastrapur",
+    note: "Any ward reports · home Andheri West",
   },
   {
     role: "City HQ",
-    email: "admin@amc.gov.in",
+    email: "admin@mcgm.gov.in",
     password: "admin1234",
     note: "Sees all ward tickets",
   },
   {
-    role: "Thaltej desk",
-    email: "thaltej.admin@amc.gov.in",
+    role: "Bandra West desk",
+    email: "bandrawest.admin@mcgm.gov.in",
     password: "ward1234",
-    note: "Only Thaltej ward inbox",
+    note: "Only Bandra West ward inbox",
   },
   {
-    role: "Maninagar desk",
-    email: "maninagar.admin@amc.gov.in",
+    role: "Kurla desk",
+    email: "kurla.admin@mcgm.gov.in",
     password: "ward1234",
-    note: "Only Maninagar ward inbox",
+    note: "Only Kurla ward inbox",
   },
 ] as const;
 
@@ -85,7 +85,7 @@ export default function LoginPage() {
         <section className="relative hidden overflow-hidden lg:block">
           <Image
             src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80"
-            alt="Ahmedabad urban skyline"
+            alt="Mumbai urban skyline"
             fill
             className="object-cover"
             priority
@@ -96,13 +96,13 @@ export default function LoginPage() {
             <div>
               <UrbanexusLogo inverted size="lg" />
               <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-teal-200">
-                Ahmedabad Municipal Corporation
+                Brihanmumbai Municipal Corporation
               </p>
               <h1 className="mt-3 font-display text-5xl font-semibold tracking-tight">
                 Urbanexus
               </h1>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
-                Premium civic access for citizens and AMC officers — report SG Highway
+                Premium civic access for citizens and BMC officers — report Linking Road
                 potholes, track monsoon drainage, and command ward operations.
               </p>
             </div>
@@ -120,7 +120,7 @@ export default function LoginPage() {
                 },
                 {
                   icon: Building2,
-                  title: "AMC command center",
+                  title: "BMC command center",
                   body: "Urban Pulse, priority queues, department load",
                 },
               ].map((item) => (
@@ -143,7 +143,7 @@ export default function LoginPage() {
           <div className="w-full max-w-md space-y-6">
             <div className="lg:hidden">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--brand)]">
-                Ahmedabad Municipal Corporation
+                Brihanmumbai Municipal Corporation
               </p>
               <h1 className="mt-2 font-display text-4xl font-semibold">Urbanexus</h1>
             </div>
@@ -151,7 +151,7 @@ export default function LoginPage() {
             <div className="glass-card p-6 shadow-[var(--shadow)] sm:p-8">
               <h2 className="font-display text-2xl font-semibold">Secure access</h2>
               <p className="mt-2 text-sm text-[var(--muted)]">
-                Use demo credentials below or enter your AMC / citizen account.
+                Use demo credentials below or enter your BMC / citizen account.
               </p>
 
               <form
@@ -214,11 +214,11 @@ export default function LoginPage() {
               <p className="mt-3 text-[11px] leading-relaxed text-[var(--muted)]">
                 Other ward desks:{" "}
                 <span className="font-medium text-[var(--foreground)]">
-                  vastrapur.admin@amc.gov.in
+                  andheriwest.admin@mcgm.gov.in
                 </span>
                 ,{" "}
                 <span className="font-medium text-[var(--foreground)]">
-                  ellisbridge.admin@amc.gov.in
+                  dadar.admin@mcgm.gov.in
                 </span>
                 , … — password{" "}
                 <span className="font-medium text-[var(--foreground)]">ward1234</span>

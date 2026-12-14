@@ -73,7 +73,7 @@ export function MapFiltersBar({
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search SG Highway, Maninagar, pothole…"
+          placeholder="Search Linking Road, Kurla, pothole…"
           aria-label="Search infrastructure issues"
           className={cn(field, "pl-9")}
         />
@@ -118,7 +118,7 @@ export function MapFiltersBar({
             }}
             icon={Flame}
             label="Heatmap"
-            hint="Priority density heat across Ahmedabad"
+            hint="Priority density heat across Mumbai"
           />
           <LayerToggle
             active={showClusters}
@@ -136,7 +136,7 @@ export function MapFiltersBar({
             onClick={() => setShowBoundaries(!showBoundaries)}
             icon={MapIcon}
             label="Wards"
-            hint="Show AMC ward polygons"
+            hint="Show BMC ward polygons"
           />
         </div>
       </div>
@@ -150,7 +150,7 @@ export function useMapFilterState() {
   const [priority, setPriority] = useState("");
   const [showHeatmap, setShowHeatmap] = useState(true);
   const [showClusters, setShowClusters] = useState(false);
-  const [showBoundaries, setShowBoundaries] = useState(true);
+  const [showBoundaries, setShowBoundaries] = useState(false);
   return {
     query,
     setQuery,

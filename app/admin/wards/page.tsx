@@ -105,7 +105,7 @@ export default function AdminWardsPage() {
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">
           Compare health scores and live ticket load across West, East, Central,
-          and South Ahmedabad wards.
+          and South Mumbai wards.
         </p>
       </div>
 
